@@ -33,11 +33,11 @@
     "typescript": "^3.8.3"
   },
   "scripts": {
-    "dev": "rollup -c -w",
+    "dev": "node init && rollup -c -w",
     "pack": "crx pack -p chrome-ext.pem chrome-ext",
-    "build": "NODE_ENV=production rollup -c",
-    "build:crx": "npm run build && npm run pack",
-    "build:chrome": "npm run build && npm run zip",
+    "build": "node init && NODE_ENV=production rollup -c",
+    "build:crx": "node init && npm run build && npm run pack",
+    "build:chrome": "node init && npm run build && npm run zip",
     "zip": "rm -rf chrome-ext.zip && zip -r -X chrome-ext.zip chrome-ext",
     "upload:chrome": "source .env && webstore upload --source chrome-ext.zip --extension-id $EXTENSION_ID --client-id \"$CLIENT_ID\" --client-secret $CLIENT_SECRET --refresh-token \"$REFRESH_TOKEN\"",
     "open-chrome-store": "open https://chrome.google.com/webstore/developer/edit/njonkbhnmmjgancfbncekpgkmidhbbpo",
